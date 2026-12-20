@@ -1,0 +1,10 @@
+name = "tilelang_verify"
+version = "0.1.0"
+defaultTargets = ["tilelang-verify"]
+
+[[lean_lib]]
+name = "TileLangVerify"
+
+[[lean_exe]]
+name = "tilelang-verify"
+root = "Main"

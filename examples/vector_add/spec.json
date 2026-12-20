@@ -1,0 +1,176 @@
+{
+  "name": "vector_add",
+  "symbols": [
+    "N",
+    "grid_x"
+  ],
+  "scalars": [],
+  "tensors": [
+    {
+      "name": "A",
+      "dtype": "f32",
+      "shape": [
+        {
+          "op": "var",
+          "name": "N"
+        }
+      ],
+      "access": "r"
+    },
+    {
+      "name": "B",
+      "dtype": "f32",
+      "shape": [
+        {
+          "op": "var",
+          "name": "N"
+        }
+      ],
+      "access": "r"
+    },
+    {
+      "name": "C",
+      "dtype": "f32",
+      "shape": [
+        {
+          "op": "var",
+          "name": "N"
+        }
+      ],
+      "access": "w"
+    }
+  ],
+  "ptx_params": [
+    "A",
+    "B",
+    "C",
+    "N"
+  ],
+  "launch": {
+    "blockDim": [
+      256,
+      1,
+      1
+    ],
+    "gridDim": [
+      {
+        "op": "var",
+        "name": "grid_x"
+      },
+      {
+        "op": "int",
+        "v": 1
+      },
+      {
+        "op": "int",
+        "v": 1
+      }
+    ]
+  },
+  "requires": [
+    {
+      "op": "ge",
+      "args": [
+        {
+          "op": "var",
+          "name": "N"
+        },
+        {
+          "op": "int",
+          "v": 1
+        }
+      ]
+    },
+    {
+      "op": "ge",
+      "args": [
+        {
+          "op": "mul",
+          "args": [
+            {
+              "op": "var",
+              "name": "grid_x"
+            },
+            {
+              "op": "int",
+              "v": 256
+            }
+          ]
+        },
+        {
+          "op": "var",
+          "name": "N"
+        }
+      ]
+    }
+  ],
+  "outputs": [
+    {
+      "tensor": "C",
+      "coords": [
+        "k"
+      ],
+      "math": {
+        "op": "add",
+        "args": [
+          {
+            "op": "load",
+            "tensor": "A",
+            "indices": [
+              {
+                "op": "var",
+                "name": "k"
+              }
+            ]
+          },
+          {
+            "op": "load",
+            "tensor": "B",
+            "indices": [
+              {
+                "op": "var",
+                "name": "k"
+              }
+            ]
+          }
+        ]
+      },
+      "atol": {
+        "n": 0,
+        "d": 1
+      },
+      "rtol": {
+        "n": 0,
+        "d": 1
+      },
+      "witness": {
+        "tid_x": {
+          "op": "mod",
+          "args": [
+            {
+              "op": "var",
+              "name": "k"
+            },
+            {
+              "op": "int",
+              "v": 256
+            }
+          ]
+        },
+        "ctaid_x": {
+          "op": "div",
+          "args": [
+            {
+              "op": "var",
+              "name": "k"
+            },
+            {
+              "op": "int",
+              "v": 256
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
