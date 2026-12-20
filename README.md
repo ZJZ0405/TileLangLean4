@@ -1,6 +1,6 @@
 # TileLang + Lean 4 形式化验证原型（MVP）
 
-本项目完全由 DeepSeek Flash 4.1.12.14 完成。
+本项目完全由 deepseek-flash[1m]（DeepSeek-V4.1-Flash-1214）完成。
 
 本仓库是《Lean 4 + TileLang 形式化验证能力建设计划书》（v0.1）的阶段 0/1 原型实现：
 对 **TileLang 实际编译生成并经 NVCC 降级得到的 PTX** 做符号执行与验证条件生成，
